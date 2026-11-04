@@ -719,6 +719,8 @@ template <> inline void SPIRVMap<Capability, std::string>::init() {
       "AtomicBFloat16LoadStoreINTEL");
   add(internal::CapabilitySubgroupScaledMatrixMultiplyAccumulateINTEL,
       "SubgroupScaledMatrixMultiplyAccumulateINTEL");
+  add(internal::CapabilityCooperativeMatrixScaledINTEL,
+      "CooperativeMatrixScaledINTEL");
   add(CapabilityRoundedDivideSqrtINTEL, "RoundedDivideSqrtINTEL");
   add(CapabilityFloatControls2, "FloatControls2");
 }

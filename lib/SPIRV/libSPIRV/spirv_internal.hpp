@@ -72,6 +72,7 @@ enum InternalOp {
   IOpStochasticRoundFToFINTEL = 6217,
   IOpClampStochasticRoundFToFINTEL = 6218, // old op, for backward compatibility
   IOpClampStochasticRoundFToSINTEL = 6219,
+  IOpCooperativeMatrixMulAddScaledINTEL = 6225,
   IOpCooperativeMatrixLoadOffsetINTEL = 6239,
   IOpCooperativeMatrixStoreOffsetINTEL = 6240,
   IOpSubgroupScaledMatrixMultiplyAccumulateINTEL = 6264,
@@ -108,6 +109,7 @@ enum InternalCapability {
   ICapabilityFloat4E2M1CooperativeMatrixINTEL = 6213,
   ICapabilityFloatConversionsFtoFINTEL = 6215,
   ICapabilityFloatConversionsFtoSINTEL = 6216,
+  ICapabilityCooperativeMatrixScaledINTEL = 6224,
   ICapabilityBFloat16ArithmeticINTEL = 6226,
   ICapabilityCooperativeMatrixOffsetInstructionsINTEL = 6238,
   ICapabilityAtomicBFloat16AddINTEL = 6255,
@@ -138,6 +140,10 @@ enum InternalJointMatrixLayout {
   ColumnMajor = 1,
   PackedA = 2,
   PackedB = 3
+};
+
+enum InternalCooperativeMatrixUse {
+  MatrixScaleINTEL = 3,
 };
 
 enum InternalFPEncoding {
@@ -185,6 +191,9 @@ _SPIRV_OP(Op, CooperativeMatrixStoreOffsetINTEL)
 
 _SPIRV_OP(Capability, CooperativeMatrixInvocationInstructionsINTEL)
 _SPIRV_OP(Op, CooperativeMatrixApplyFunctionINTEL)
+
+_SPIRV_OP(Capability, CooperativeMatrixScaledINTEL)
+_SPIRV_OP(Op, CooperativeMatrixMulAddScaledINTEL)
 
 _SPIRV_OP(Capability, DeviceBarrierINTEL)
 _SPIRV_OP(BuiltIn, DeviceBarrierValidINTEL)

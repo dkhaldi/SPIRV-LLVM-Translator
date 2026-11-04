@@ -383,11 +383,17 @@ void SPIRVTypeCooperativeMatrixKHR::validate() const {
   SPIRVConstant *UseConst = static_cast<SPIRVConstant *>(this->getUse());
   auto InstName = OpCodeNameMap::map(OC);
   uint64_t UseValue = UseConst->getZExtIntValue();
+  uint64_t MaxPossibleUse = CooperativeMatrixUseMatrixAccumulatorKHR;
+  std::string ErrAccOrScale = " or Accumulator\n";
+  if (this->getModule()->isAllowedToUseExtension(
+          ExtensionID::SPV_INTEL_joint_matrix)) {
+    MaxPossibleUse = internal::MatrixScaleINTEL;
+    ErrAccOrScale = ", Accumulator or MatrixScaleINTEL\n";
+  }
   SPVErrLog.checkError(
-      (UseValue <= CooperativeMatrixUseMatrixAccumulatorKHR),
-      SPIRVEC_InvalidInstruction,
-      InstName + "\nIncorrect Use parameter, should be MatrixA, MatrixB or "
-                 "Accumulator\n");
+      (UseValue <= MaxPossibleUse), SPIRVEC_InvalidInstruction,
+      InstName + "\nIncorrect Use parameter, should be MatrixA, MatrixB" +
+          ErrAccOrScale);
   SPIRVConstant *ScopeConst = static_cast<SPIRVConstant *>(this->getScope());
   uint64_t ScopeValue = ScopeConst->getZExtIntValue();
   SPVErrLog.checkError((ScopeValue <= ScopeInvocation),

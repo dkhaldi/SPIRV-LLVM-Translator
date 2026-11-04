@@ -18,6 +18,8 @@ _SPIRV_OP_INTERNAL(CooperativeMatrixStoreOffsetINTEL,
                    internal::OpCooperativeMatrixStoreOffsetINTEL)
 _SPIRV_OP_INTERNAL(CooperativeMatrixApplyFunctionINTEL,
                    internal::OpCooperativeMatrixApplyFunctionINTEL)
+_SPIRV_OP_INTERNAL(CooperativeMatrixMulAddScaledINTEL,
+                   internal::OpCooperativeMatrixMulAddScaledINTEL)
 _SPIRV_OP_INTERNAL(MaskedGatherINTEL, internal::OpMaskedGatherINTEL)
 _SPIRV_OP_INTERNAL(MaskedScatterINTEL, internal::OpMaskedScatterINTEL)
 _SPIRV_OP_INTERNAL(TaskSequenceAsyncINTEL, internal::OpTaskSequenceAsyncINTEL)

@@ -3969,6 +3969,24 @@ _SPIRV_OP(CooperativeMatrixLengthKHR, true, 4, false)
 _SPIRV_OP(CooperativeMatrixMulAddKHR, true, 6, true, 3)
 #undef _SPIRV_OP
 
+class SPIRVCooperativeMatrixMulAddScaledINTELInstBase
+    : public SPIRVCooperativeMatrixKHRInstBase {
+protected:
+  std::optional<ExtensionID> getRequiredExtension() const override {
+    return ExtensionID::SPV_INTEL_joint_matrix;
+  }
+  SPIRVCapVec getRequiredCapability() const override {
+    return getVec(internal::CapabilityCooperativeMatrixScaledINTEL);
+  }
+};
+
+#define _SPIRV_OP(x, ...)                                                      \
+  typedef SPIRVInstTemplate<SPIRVCooperativeMatrixMulAddScaledINTELInstBase,   \
+                            internal::Op##x, __VA_ARGS__>                      \
+      SPIRV##x;
+_SPIRV_OP(CooperativeMatrixMulAddScaledINTEL, true, 8, true, 5)
+#undef _SPIRV_OP
+
 class SPIRVSplitBarrierINTELBase : public SPIRVInstTemplateBase {
 protected:
   SPIRVCapVec getRequiredCapability() const override {
